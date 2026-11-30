@@ -9,6 +9,7 @@ THEMEN.push({
   id: "die-zelle",
   titel: "Die Zelle",
   fach: "Biologie",
+  stufe: "7/8",
 
   // ===== Einführung: eine Seite pro Eintrag =====
   einfuehrung: [

@@ -3,6 +3,8 @@
 // So ist eine Themen-Datei aufgebaut:
 //   id          – fester Name des Themas (nie ändern)
 //   titel, fach – werden auf dem Startbildschirm angezeigt
+//   stufe       – Klassenstufe: "1/2", "3/4", "5/6" oder "7/8".
+//                 Nur Profile dieser Stufe sehen das Thema.
 //   einfuehrung – Liste von kurzen Seiten (HTML-Text). Jede Seite muss
 //                 ohne Scrollen auf das iPhone passen, also lieber kurz halten.
 //   uebungen    – Übungsfragen (ohne Punkte)
@@ -16,12 +18,14 @@
 //   erklaerung – wird nach dem Antworten angezeigt
 //
 // Ein neues Thema anlegen: diese Datei kopieren, umbenennen, Inhalte
-// austauschen (neue IDs!) und in index.html eine <script>-Zeile ergänzen.
+// austauschen (neue IDs!), den Dateinamen in index.html in die Liste
+// THEMEN_DATEIEN eintragen und VERSION um 1 erhöhen.
 
 THEMEN.push({
   id: "lineare-funktionen",
   titel: "Lineare Funktionen",
   fach: "Mathematik",
+  stufe: "7/8",
 
   // ===== Einführung: eine Seite pro Eintrag =====
   // Die Texte stehen in `Backticks`, damit sie über mehrere Zeilen gehen dürfen.

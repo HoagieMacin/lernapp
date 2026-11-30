@@ -7,6 +7,7 @@ THEMEN.push({
   id: "luft-und-verbrennung",
   titel: "Luft und Verbrennung",
   fach: "Chemie",
+  stufe: "7/8",
 
   // ===== Einführung: eine Seite pro Eintrag =====
   einfuehrung: [

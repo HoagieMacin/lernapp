@@ -6,6 +6,7 @@ THEMEN.push({
   id: "industrialisierung",
   titel: "Industrialisierung",
   fach: "Geschichte",
+  stufe: "7/8",
 
   // ===== Einführung: eine Seite pro Eintrag =====
   einfuehrung: [

@@ -7,6 +7,7 @@ THEMEN.push({
   id: "englisch-wiederholung",
   titel: "Gemischte Wiederholung",
   fach: "Englisch",
+  stufe: "7/8",
 
   // ===== Einführung: eine Grammatik-Regel pro Seite =====
   einfuehrung: [

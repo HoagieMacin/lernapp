@@ -6,6 +6,7 @@ THEMEN.push({
   id: "franzoesische-revolution",
   titel: "Französische Revolution",
   fach: "Geschichte",
+  stufe: "7/8",
 
   // ===== Einführung: eine Seite pro Eintrag =====
   einfuehrung: [

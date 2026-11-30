@@ -30,19 +30,52 @@
       background: var(--creme);
       color: var(--braun);
     }
-    /* Kopfbereich: Titel, Zierlinie und der kleine "Zurück"-Knopf links oben */
+    /* Kopfbereich: Titel, Zierlinie, links "‹ Zurück", rechts "⌂ Start" */
     header { position: relative; }
-    .zurueckknopf {
+    .kopfknopf {
       position: absolute;
-      left: 0;
-      top: 6px;
+      top: -6px;
+      /* Unsichtbar vergrößerte Tippfläche (mind. 44 × 44 px, Empfehlung von Apple).
+         Optisch sieht man nur den kleinen Text. */
+      min-width: 44px;
+      height: 44px;
+      line-height: 44px;
+      padding: 0 8px;
       background: none;
       border: none;
-      padding: 2px 0;
       font-family: inherit;
       font-size: 14px;
       color: var(--braun-hell);
     }
+    /* Der Text soll trotz Polster bündig mit dem Rand des Inhalts stehen */
+    .zurueckknopf { left: -8px; }
+    .startknopf   { right: -8px; }
+
+    /* ===== Abfrage "Test abbrechen?" ===== */
+    /* Abgedunkelter Hintergrund über der ganzen Seite */
+    .abfrage-hintergrund {
+      display: none;              /* wird per JavaScript auf "flex" gesetzt */
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(62, 43, 32, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10;
+    }
+    /* Die Karte in der Mitte */
+    .abfrage-karte {
+      width: 100%;
+      max-width: 340px;
+      background: var(--papier);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 18px 16px 16px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(62, 43, 32, 0.25);
+    }
+    .abfrage-karte h2 { margin: 0 0 6px; color: var(--weinrot); }
+    .abfrage-karte p  { margin: 0 0 12px; }
     h1 {
       text-align: center;
       font-size: 21px;
@@ -300,16 +333,236 @@
       text-align: center;
     }
     .belohnung p { margin: 4px 0; }
+
+    /* Zeile oben auf dem Startbildschirm: aktives Profil + "Profil wechseln" */
+    .profilzeile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      margin: 0 0 4px;
+    }
+    .profil-wechseln {
+      min-height: 44px;
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: none;
+      border: 1px solid var(--gold-hell);
+      border-radius: 4px;
+      color: var(--braun-hell);
+    }
+    /* Hinweis, wenn eine Stufe noch keine Themen hat */
+    .bald { text-align: center; padding: 30px 10px; }
+    .bald-zeichen { font-size: 56px; margin: 0; }
+
+    /* =====================================================================
+       STIL 1: PROFILAUSWAHL ("Wer lernt heute?") – neutral, hell und freundlich
+       ===================================================================== */
+    body.stil-profil {
+      --creme: #fbf6ee;
+      --papier: #ffffff;
+      --braun: #3a3530;
+      --braun-hell: #7a7068;
+      --weinrot: #e0794a;      /* warmes Orange als Akzent */
+      --gold: #f2c46d;
+      --gold-hell: #ece3d6;
+      font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    .stil-profil h1 { font-weight: 700; letter-spacing: 0.12em; }
+    .stil-profil .profil-titel { text-align: center; font-size: 26px; margin: 8px 0 16px; }
+    .profile {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .profilkachel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 8px 14px;
+      min-height: 130px;
+      font-family: inherit;
+      background: var(--papier);
+      color: var(--braun);
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 3px 10px rgba(58, 53, 48, 0.10);
+    }
+    .profilkachel:active { transform: scale(0.97); }
+    /* Jede Profilkachel bekommt eine sanfte Pastellfarbe */
+    .profilkachel:nth-child(4n+1) { background: #fff1e4; }
+    .profilkachel:nth-child(4n+2) { background: #e9f6ec; }
+    .profilkachel:nth-child(4n+3) { background: #e7f2fb; }
+    .profilkachel:nth-child(4n+4) { background: #f6ecf8; }
+    .profil-zeichen { font-size: 46px; line-height: 1.1; }
+    .profil-name { font-size: 18px; font-weight: 700; margin-top: 6px; word-break: break-word; }
+    .profil-stufe { font-size: 13px; color: var(--braun-hell); margin-top: 2px; }
+    .profilkachel.neu { background: none; border: 2px dashed var(--gold); box-shadow: none; color: var(--weinrot); }
+    .profilkachel.neu .profil-zeichen { font-size: 40px; }
+
+    /* Formular "Neues Profil" / "Profil bearbeiten" */
+    .feld-titel { display: block; font-weight: 700; margin: 14px 0 6px; }
+    .eingabe {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 18px;            /* mind. 16 px, sonst zoomt das iPhone beim Tippen hinein */
+      border: 2px solid var(--gold-hell);
+      border-radius: 12px;
+      background: var(--papier);
+      color: var(--braun);
+    }
+    .auswahl { display: grid; gap: 8px; }
+    .auswahl.stufen  { grid-template-columns: repeat(4, 1fr); }
+    .auswahl.zeichen { grid-template-columns: repeat(6, 1fr); }
+    .auswahlknopf {
+      min-height: 48px;
+      font-family: inherit;
+      font-size: 18px;
+      background: var(--papier);
+      color: var(--braun);
+      border: 2px solid var(--gold-hell);
+      border-radius: 12px;
+    }
+    .auswahl.zeichen .auswahlknopf { font-size: 24px; padding: 0; }
+    .auswahlknopf.gewaehlt { border-color: var(--weinrot); background: #fdebe1; font-weight: 700; }
+    .formular-fehler { color: var(--falsch-rand); font-weight: 700; margin: 12px 0 0; }
+    .stil-profil .weiter { margin-top: 18px; border-radius: 12px; }
+    .klein.loeschen { color: var(--falsch-rand); }
+
+    /* =====================================================================
+       STIL 2: PIXEL-BLOCK – Klasse 1/2, 3/4 und 5/6
+       Kantige Blöcke, harte Schatten, kräftige Erd-, Gras- und Himmelsfarben.
+       Ein eigener Stil: keine Figuren, Texturen oder Logos aus Spielen.
+       ===================================================================== */
+
+    /* Die Pixel-Schrift "Pixelify Sans" (freie Lizenz, siehe schriften/OFL.txt).
+       Sie wird nur für Überschriften und Kacheltitel benutzt. */
+    @font-face {
+      font-family: "Pixelify Sans";
+      src: url("schriften/PixelifySans.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    body.stil-pixel {
+      --creme: #bfe6fb;        /* Himmelblau (Hintergrund) */
+      --papier: #fff8e7;       /* helles Sandweiß (Kacheln) */
+      --braun: #2b2620;        /* fast Schwarz (Text) */
+      --braun-hell: #5c4a36;   /* Erdbraun hell */
+      --weinrot: #3d8b2f;      /* Grasgrün (Hauptfarbe) */
+      --gold: #e0a53a;         /* Ocker */
+      --gold-hell: #2b2620;    /* dunkle Ränder */
+      --richtig-bg: #c9f0b6;
+      --richtig-rand: #2f7a24;
+      --falsch-bg: #ffd2c4;
+      --falsch-rand: #b8452a;
+      --pixel: "Pixelify Sans", "Courier New", monospace;
+      font-family: -apple-system, "Segoe UI", Verdana, Arial, sans-serif;
+      font-size: 16px;
+    }
+    /* Überschriften in Pixel-Schrift */
+    .stil-pixel h1, .stil-pixel h2, .stil-pixel .abschnitt,
+    .stil-pixel .station, .stil-pixel .fach, .stil-pixel .tages-titel,
+    .stil-pixel .weiter {
+      font-family: var(--pixel);
+    }
+    .stil-pixel h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7a4a21;          /* Erdbraun */
+      text-shadow: 2px 2px 0 #fff8e7;
+    }
+    .stil-pixel h2 { font-weight: 700; }
+    /* Die Fragen selbst in gut lesbarer Schrift (wichtig für Leseanfänger) */
+    .stil-pixel h2.frage { font-family: -apple-system, "Segoe UI", Verdana, Arial, sans-serif; }
+    .stil-pixel .info { font-variant: normal; letter-spacing: 0; font-weight: 600; }
+    .stil-pixel .abschnitt { font-size: 18px; font-weight: 700; letter-spacing: 0.06em; color: #7a4a21; }
+
+    /* Statt des Gold-Ornaments: eine Reihe kleiner bunter Blöcke */
+    .stil-pixel .zier {
+      font-size: 0;
+      width: 96px;
+      height: 8px;
+      margin: 4px auto 14px;
+      background: repeating-linear-gradient(90deg,
+        #3d8b2f 0 8px, #7a4a21 8px 16px, #e0a53a 16px 24px, #4aa3df 24px 32px);
+    }
+    .stil-pixel .zier::before, .stil-pixel .zier::after { display: none; }
+
+    /* Alle Kacheln und Knöpfe: kantig, dicker Rand, harter Schatten */
+    .stil-pixel .station, .stil-pixel .fach, .stil-pixel .tagesthema,
+    .stil-pixel .antwort, .stil-pixel .weiter, .stil-pixel .profil-wechseln,
+    .stil-pixel .belohnung, .stil-pixel .abfrage-karte {
+      border: 3px solid #2b2620;
+      border-radius: 0;
+      box-shadow: 4px 4px 0 #2b2620;
+    }
+    /* Beim Antippen "drückt" sich der Block ein */
+    .stil-pixel .station:active, .stil-pixel .fach:active, .stil-pixel .tagesthema:active,
+    .stil-pixel .antwort:active, .stil-pixel .weiter:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0 0 0 #2b2620;
+    }
+    .stil-pixel .weiter { background: #3d8b2f; color: #fff; font-size: 17px; letter-spacing: 0.08em; }
+    .stil-pixel .weiter.hell { background: #fff8e7; color: #2b2620; }
+    .stil-pixel .tagesthema { background: #ffe08a; }
+    .stil-pixel .tagesthema .tages-titel { color: #2b2620; font-family: var(--pixel); font-weight: 700; }
+
+    /* Jede Fach-Kachel bekommt ihre eigene Blockfarbe */
+    .stil-pixel .faecher .fach:nth-child(5n+1) { background: #9fd67f; }   /* Gras */
+    .stil-pixel .faecher .fach:nth-child(5n+2) { background: #8fcdf2; }   /* Himmel */
+    .stil-pixel .faecher .fach:nth-child(5n+3) { background: #ffd36b; }   /* Sand */
+    .stil-pixel .faecher .fach:nth-child(5n+4) { background: #f2a582; }   /* Terrakotta */
+    .stil-pixel .faecher .fach:nth-child(5n+5) { background: #d2b48c; }   /* Erde hell */
+    .stil-pixel .fach span, .stil-pixel .station span, .stil-pixel .tagesthema span {
+      font-family: -apple-system, "Segoe UI", Verdana, Arial, sans-serif;
+      color: #3a2f24;
+    }
+
+    .stil-pixel .erklaerung {
+      border-left: 6px solid #3d8b2f;
+      border-radius: 0;
+      background: #fff8e7;
+      font-style: normal;
+    }
+    .stil-pixel .balken { border: 2px solid #2b2620; border-radius: 0; height: 12px; }
+    .stil-pixel .balken-fuellung {
+      background: repeating-linear-gradient(90deg, #3d8b2f 0 10px, #4fa83d 10px 20px);
+    }
+    .stil-pixel .punkte-text { font-variant: normal; font-weight: 600; letter-spacing: 0; }
+    .stil-pixel .einfuehrung .beispiel { border-left: 6px solid #e0a53a; border-radius: 0; background: #fff8e7; }
+    .stil-pixel .profil-wechseln { background: #fff8e7; color: #2b2620; box-shadow: 3px 3px 0 #2b2620; }
+
+    /* ===== Klasse 1/2: größere Schrift und Knöpfe ===== */
+    body.stil-pixel.gross { font-size: 20px; }
+    .gross h2 { font-size: 25px; }
+    .gross .info { font-size: 16px; }
+    .gross .antwort { font-size: 22px; min-height: 60px; padding: 12px 14px; margin: 9px 0; }
+    .gross .station, .gross .fach { font-size: 21px; min-height: 64px; }
+    .gross .weiter { font-size: 20px; min-height: 58px; }
+    .gross .erklaerung { font-size: 19px; }
+    .gross .einfuehrung p { font-size: 20px; }
+    .gross .fach span, .gross .station span, .gross .tagesthema span { font-size: 15px; }
+    .gross .tagesthema .tages-titel { font-size: 24px; }
   </style>
 </head>
 <body>
   <header>
-    <button id="zurueckknopf" class="zurueckknopf" onclick="geheZurueck()">‹ Zurück</button>
+    <button id="zurueckknopf" class="kopfknopf zurueckknopf" onclick="geheZurueck()">‹ Zurück</button>
+    <button id="startknopf" class="kopfknopf startknopf" onclick="geheZumStart()">⌂ Start</button>
     <h1>Lern-App</h1>
     <p class="zier">❦</p>
   </header>
   <div id="punkteleiste" class="punkteleiste"></div>
   <div id="inhalt"></div>
+
+  <!-- Abfrage "Test abbrechen?" – der Inhalt wird per JavaScript eingesetzt -->
+  <div id="abfrage" class="abfrage-hintergrund"></div>
 
   <script>
     // =====================================================================
@@ -330,7 +583,7 @@
 
     // Bei JEDER Änderung an fragen.js oder an einer Themen-Datei um 1 erhöhen.
     // Dann lädt das iPhone die neuen Fassungen statt der alten aus dem Speicher.
-    const VERSION = 7;
+    const VERSION = 8;
     // =====================================================================
 
 
@@ -383,8 +636,29 @@
 
   <!-- Die App-Logik. Sie läuft erst, wenn alle Dateien oben geladen sind. -->
   <script>
-    // ===== Einstellungen =====
-    const FRAGEN_PRO_RUNDE = 10;       // wie viele Fragen pro Test/Quiz-Runde
+    // ===== Einstellungen pro Klassenstufe =====
+    //   fragenProRunde – wie viele Fragen ein Abschlusstest / Quiz hat
+    //   design         – "oldmoney" (Klasse 7/8) oder "pixel" (Klasse 1 bis 6)
+    //   grosseSchrift  – größere Schrift und Knöpfe (für Kinder, die lesen lernen)
+    const STUFEN = {
+      "1/2": { fragenProRunde: 5,  design: "pixel",    grosseSchrift: true },
+      "3/4": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false },
+      "5/6": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false },
+      "7/8": { fragenProRunde: 10, design: "oldmoney", grosseSchrift: false }
+    };
+    const QUIZ_STUFE = "7/8";          // das Gemischte Quiz (fragen.js) gehört zu dieser Stufe
+
+    // Fragen pro Runde für das aktive Profil
+    function fragenProRunde() {
+      return STUFEN[aktivesProfil.stufe].fragenProRunde;
+    }
+
+    // Gehört ein Thema zur Stufe des aktiven Profils?
+    function sichtbar(thema) {
+      return aktivesProfil !== null && thema.stufe === aktivesProfil.stufe;
+    }
+
+    // ===== Allgemeine Einstellungen (für alle Stufen gleich) =====
     const RICHTIG_ZUM_ABHAKEN = 2;     // so oft hintereinander richtig, bis eine Frage als gelernt gilt
     const PUNKTE_PRO_GUTSCHEIN = 10;   // so viele Punkte ergeben einen 50-Cent-Gutschein
     const BONUS_PERFEKT = 5;           // Bonuspunkte für eine Runde ohne Fehler
@@ -428,6 +702,7 @@
       ["id", "titel", "fach"].forEach((feld) => {
         if (typeof thema[feld] !== "string") probleme.push('"' + feld + '" fehlt');
       });
+      if (!STUFEN[thema.stufe]) probleme.push('"stufe" fehlt oder ist nicht "1/2", "3/4", "5/6" oder "7/8"');
       ["einfuehrung", "uebungen", "test"].forEach((feld) => {
         if (!Array.isArray(thema[feld]) || thema[feld].length === 0) probleme.push('"' + feld + '" fehlt oder ist leer');
       });
@@ -474,10 +749,151 @@
       return location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
     }
 
+    // Schützt Texte, die der Nutzer eintippt (z. B. Profilnamen), bevor sie in die
+    // Seite geschrieben werden. Sonst könnte ein "<" die Seite durcheinanderbringen.
+    function schuetze(text) {
+      return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    // =====================================================================
+    // ===== PROFILE =====
+    // Gespeichert im Schlüssel "profile":
+    //   { naechsteNummer: 3, liste: [ { id: "p1", name: "Mia", stufe: "7/8", zeichen: "🦊" }, … ] }
+    // Jedes Profil hat eigene Schlüssel für seine Daten, z. B. "lernstand:p1",
+    // "punkte:p1" und "themenfortschritt:p1" (im gleichen Format wie früher).
+    // naechsteNummer wird nur hochgezählt, nie zurück. So wird eine Profil-ID
+    // nie wiederverwendet, auch nicht nach dem Löschen.
+    // =====================================================================
+
+    const ALTE_SCHLUESSEL = ["lernstand", "punkte", "themenfortschritt"];
+    const SICHERUNG = "sicherung-vor-profilen";
+    const ZEICHEN = ["🦊", "🐼", "🐸", "🦁", "🐯", "🐨", "🐙", "🦄", "🐢", "🐝", "🐬", "🦉"];
+
+    let profilDaten = { naechsteNummer: 1, liste: [] };
+    let aktivesProfil = null;   // das Profil, das gerade lernt (null = Profilauswahl)
+
+    // Schlüssel für die Daten des aktiven Profils, z. B. "punkte" → "punkte:p1".
+    // Im Notbetrieb (Übernahme hat nicht geklappt) werden die alten Schlüssel benutzt.
+    function schluessel(name) {
+      if (aktivesProfil.alteSchluessel) return name;
+      return name + ":" + aktivesProfil.id;
+    }
+
+    function ladeProfilListe() {
+      try {
+        const d = JSON.parse(localStorage.getItem("profile"));
+        if (d && Array.isArray(d.liste) && d.naechsteNummer >= 1) return d;
+      } catch (fehler) {
+        // kaputt oder nicht vorhanden
+      }
+      return null;
+    }
+
+    function speichereProfilListe() {
+      // Im Notbetrieb nichts speichern, sonst würde die spätere Übernahme übersprungen
+      if (profilDaten.notbetrieb) return false;
+      try {
+        localStorage.setItem("profile", JSON.stringify(profilDaten));
+        return true;
+      } catch (fehler) {
+        return false;
+      }
+    }
+
+    // ===== Übernahme der alten Daten in das erste Profil =====
+    // Läuft nur einmal: wenn es noch keine Profilliste gibt, aber alte Daten.
+    // Ablauf (jeder Schritt wird geprüft, erst ganz am Ende wird gelöscht):
+    //   1. Sicherheitskopie der alten Daten (bleibt dauerhaft)
+    //   2. alte Daten als exakten Text nach "…:p1" kopieren
+    //   3. jede Kopie zurücklesen und mit dem Original vergleichen
+    //   4. Profilliste mit Profil "p1" speichern und prüfen
+    //   5. erst jetzt die alten Schlüssel löschen
+    // Klappt etwas nicht, wird nichts gelöscht, und die App läuft im Notbetrieb
+    // mit den alten Schlüsseln weiter. Beim nächsten Start wird es neu versucht.
+    function richteProfileEin() {
+      let alteVorhanden = false;
+      try {
+        alteVorhanden = ALTE_SCHLUESSEL.some((s) => localStorage.getItem(s) !== null);
+      } catch (fehler) {
+        alteVorhanden = false;
+      }
+
+      const vorhandeneListe = ladeProfilListe();
+      if (vorhandeneListe) {
+        // Profile gibt es schon. Falls beim letzten Mal Schritt 5 nicht fertig wurde,
+        // jetzt die alten Schlüssel aufräumen.
+        if (alteVorhanden) raeumeAlteSchluesselAuf();
+        return vorhandeneListe;
+      }
+
+      // Erster Start ohne alte Daten: leere Profilliste
+      if (!alteVorhanden) return { naechsteNummer: 1, liste: [] };
+
+      const erstesProfil = { id: "p1", name: "Mein Profil", stufe: "7/8", zeichen: "🦊" };
+      try {
+        // 1. Sicherheitskopie (eine schon vorhandene wird nie überschrieben)
+        if (localStorage.getItem(SICHERUNG) === null) {
+          const sicherung = { datum: heutigesDatum(), daten: {} };
+          ALTE_SCHLUESSEL.forEach((s) => { sicherung.daten[s] = localStorage.getItem(s); });
+          const text = JSON.stringify(sicherung);
+          localStorage.setItem(SICHERUNG, text);
+          if (localStorage.getItem(SICHERUNG) !== text) throw new Error("Sicherheitskopie fehlerhaft");
+        }
+
+        // 2. und 3. Kopieren und prüfen
+        ALTE_SCHLUESSEL.forEach((s) => {
+          const alt = localStorage.getItem(s);
+          if (alt === null) return;   // dieser Schlüssel war nie da
+          localStorage.setItem(s + ":p1", alt);
+          if (localStorage.getItem(s + ":p1") !== alt) throw new Error("Kopie von " + s + " fehlerhaft");
+        });
+
+        // 4. Profilliste speichern und prüfen
+        const neu = { naechsteNummer: 2, liste: [erstesProfil] };
+        const text = JSON.stringify(neu);
+        localStorage.setItem("profile", text);
+        if (localStorage.getItem("profile") !== text) throw new Error("Profilliste fehlerhaft");
+
+        // 5. Alte Schlüssel löschen
+        raeumeAlteSchluesselAuf();
+        return neu;
+      } catch (fehler) {
+        console.warn("Lern-App: Übernahme der alten Daten nicht möglich (" + fehler.message + "). Notbetrieb mit den alten Daten.");
+        erstesProfil.alteSchluessel = true;
+        return { naechsteNummer: 2, liste: [erstesProfil], notbetrieb: true };
+      }
+    }
+
+    // Löscht einen alten Schlüssel nur, wenn sein Inhalt sicher woanders steht:
+    // in der Kopie von Profil p1 oder in der Sicherheitskopie.
+    function raeumeAlteSchluesselAuf() {
+      try {
+        let sicherung = {};
+        try { sicherung = JSON.parse(localStorage.getItem(SICHERUNG)).daten || {}; } catch (f) { sicherung = {}; }
+        ALTE_SCHLUESSEL.forEach((s) => {
+          const alt = localStorage.getItem(s);
+          if (alt === null) return;
+          if (localStorage.getItem(s + ":p1") === alt || sicherung[s] === alt) {
+            localStorage.removeItem(s);
+          }
+        });
+      } catch (fehler) {
+        // Dann eben beim nächsten Start
+      }
+    }
+
+    // Lädt Lernstand, Punkte und Themen-Fortschritt des aktiven Profils
+    function ladeProfilDaten() {
+      lernstand = ladeLernstand();
+      punktestand = ladePunkte();
+      fortschritt = ladeFortschritt();
+    }
+
     // ===== Lernstand laden und speichern =====
     function ladeLernstand() {
       try {
-        return JSON.parse(localStorage.getItem("lernstand")) || {};
+        return JSON.parse(localStorage.getItem(schluessel("lernstand"))) || {};
       } catch (fehler) {
         return {};
       }
@@ -485,13 +901,13 @@
 
     function speichereLernstand() {
       try {
-        localStorage.setItem("lernstand", JSON.stringify(lernstand));
+        localStorage.setItem(schluessel("lernstand"), JSON.stringify(lernstand));
       } catch (fehler) {
         // Falls Speichern nicht klappt, läuft die App trotzdem weiter
       }
     }
 
-    let lernstand = ladeLernstand();
+    let lernstand = {};
 
     function istOffen(id) {
       return lernstand[id] && lernstand[id].offen;
@@ -519,7 +935,7 @@
     function ladePunkte() {
       let p = null;
       try {
-        p = JSON.parse(localStorage.getItem("punkte"));
+        p = JSON.parse(localStorage.getItem(schluessel("punkte")));
       } catch (fehler) {
         p = null;
       }
@@ -529,13 +945,13 @@
 
     function speicherePunkte() {
       try {
-        localStorage.setItem("punkte", JSON.stringify(punktestand));
+        localStorage.setItem(schluessel("punkte"), JSON.stringify(punktestand));
       } catch (fehler) {
         // Falls Speichern nicht klappt, läuft die App trotzdem weiter
       }
     }
 
-    let punktestand = ladePunkte();
+    let punktestand = { gesamt: 0, tag: "", heute: 0 };
 
     // Ein neuer Tag beginnt: Tageszähler zurücksetzen
     function pruefeNeuenTag() {
@@ -586,7 +1002,7 @@
     //   themaDesTages: { tag: "2026-11-24", id: "lineare-funktionen" }
     function ladeFortschritt() {
       try {
-        const f = JSON.parse(localStorage.getItem("themenfortschritt"));
+        const f = JSON.parse(localStorage.getItem(schluessel("themenfortschritt")));
         if (f && f.themen) return f;
       } catch (fehler) {
         // kaputte Daten: wir fangen einfach neu an
@@ -596,13 +1012,13 @@
 
     function speichereFortschritt() {
       try {
-        localStorage.setItem("themenfortschritt", JSON.stringify(fortschritt));
+        localStorage.setItem(schluessel("themenfortschritt"), JSON.stringify(fortschritt));
       } catch (fehler) {
         // Falls Speichern nicht klappt, läuft die App trotzdem weiter
       }
     }
 
-    let fortschritt = ladeFortschritt();
+    let fortschritt = { themen: {}, themaDesTages: null };
 
     // Merkt sich, dass ein Thema heute geübt wurde (Einführung, Übung oder Test)
     function merkeBesuch(nr) {
@@ -653,28 +1069,30 @@
     // Bevorzugt ein neues Thema, sonst das am längsten nicht geübte.
     // Die Wahl wird mit Datum gespeichert und ändert sich nur einmal am Tag.
     function waehleThemaDesTages() {
-      if (THEMEN.length === 0) return -1;
+      // Nur Themen der eigenen Stufe kommen in Frage (Nummern in der Liste THEMEN)
+      const moegliche = [];
+      THEMEN.forEach((t, nr) => { if (sichtbar(t)) moegliche.push(nr); });
+      if (moegliche.length === 0) return -1;
       const heute = heutigesDatum();
 
       // Heute schon gewählt? Dann dabei bleiben.
       const gespeichert = fortschritt.themaDesTages;
       if (gespeichert && gespeichert.tag === heute) {
         const nr = THEMEN.findIndex((t) => t.id === gespeichert.id);
-        if (nr >= 0) return nr;
+        if (nr >= 0 && sichtbar(THEMEN[nr])) return nr;
       }
 
       // Neue Themen = Themen ohne Eintrag im Fortschritt
-      const neue = [];
-      THEMEN.forEach((t, nr) => { if (!fortschritt.themen[t.id]) neue.push(nr); });
+      const neue = moegliche.filter((nr) => !fortschritt.themen[THEMEN[nr].id]);
 
       let gewaehlt;
       if (neue.length > 0) {
         gewaehlt = zufaellig(neue);
       } else {
         // Das Thema mit dem ältesten Datum "zuletzt" suchen
-        gewaehlt = 0;
-        THEMEN.forEach((t, nr) => {
-          const datum = fortschritt.themen[t.id].zuletzt || "";
+        gewaehlt = moegliche[0];
+        moegliche.forEach((nr) => {
+          const datum = fortschritt.themen[THEMEN[nr].id].zuletzt || "";
           const bisher = fortschritt.themen[THEMEN[gewaehlt].id].zuletzt || "";
           if (datum < bisher) gewaehlt = nr;
         });
@@ -686,28 +1104,254 @@
     }
 
     // ===== Bildschirm wechseln =====
-    // zurueckAktion: Funktion für den "‹ Zurück"-Knopf oben links (null = Knopf ausblenden)
+    // zurueckAktion: Funktion für den "‹ Zurück"-Knopf oben links.
+    // null bedeutet: kein Zurück-Knopf (Startbildschirm, Profilauswahl).
+    // "⌂ Start" erscheint nur, wenn ein Profil aktiv ist und es einen
+    // Zurück-Knopf gibt, also nicht auf dem Startbildschirm selbst und
+    // nicht auf den Profil-Bildschirmen.
     let zurueckAktion = null;
 
     function zeigeInhalt(html, zurueck) {
       zurueckAktion = zurueck;
+      setzeStil();
       document.getElementById("inhalt").innerHTML = html;
       document.getElementById("zurueckknopf").style.display = zurueck ? "block" : "none";
+      document.getElementById("startknopf").style.display = (zurueck && aktivesProfil) ? "block" : "none";
+      document.getElementById("punkteleiste").style.display = aktivesProfil ? "block" : "none";
       window.scrollTo(0, 0);
     }
 
+    // ===== Design umschalten =====
+    // Die Klasse am <body> entscheidet über das Aussehen (siehe CSS):
+    //   stil-profil     – Profilauswahl (neutral)
+    //   stil-oldmoney   – Klasse 7/8
+    //   stil-pixel      – Klasse 1 bis 6, dazu "gross" für Klasse 1/2
+    function setzeStil() {
+      let klasse = "stil-profil";
+      if (aktivesProfil) {
+        const stufe = STUFEN[aktivesProfil.stufe];
+        klasse = "stil-" + stufe.design + (stufe.grosseSchrift ? " gross" : "");
+      }
+      document.body.className = klasse;
+    }
+
+    // "‹ Zurück" oben links
     function geheZurueck() {
-      if (zurueckAktion) zurueckAktion();
+      if (!zurueckAktion) return;
+      if (rundeLaeuft) zeigeAbfrage("Zurück", zurueckAktion);
+      else zurueckAktion();
+    }
+
+    // "⌂ Start" oben rechts
+    function geheZumStart() {
+      if (rundeLaeuft) zeigeAbfrage("Zum Start", zeigeStart);
+      else zeigeStart();
+    }
+
+    // ===== Abfrage "Test abbrechen?" / "Quiz abbrechen?" =====
+    // Kommt nur, solange ein Abschlusstest oder ein Gemischtes Quiz läuft.
+    // knopfText: Beschriftung des Abbrechen-Knopfs ("Zum Start" oder "Zurück")
+    // ziel:      Funktion, die nach dem Abbrechen aufgerufen wird
+    let abfrageZiel = null;
+
+    function zeigeAbfrage(knopfText, ziel) {
+      abfrageZiel = ziel;
+      const wort = (modus === "test") ? "Test" : "Quiz";
+      zeigeFenster(`${wort} abbrechen?`, "Dein Fortschritt in diesem Durchgang geht verloren.",
+        `${wort} fortsetzen`, "schliesseAbfrage()", knopfText, "bestaetigeAbbruch()");
+    }
+
+    // Allgemeines Fenster mit Überschrift, Text und zwei Knöpfen.
+    // Der erste Knopf ist der auffällige Hauptknopf (die sichere Wahl).
+    function zeigeFenster(titel, text, hauptText, hauptAktion, zweitText, zweitAktion) {
+      const fenster = document.getElementById("abfrage");
+      fenster.innerHTML = `<div class="abfrage-karte" role="dialog" aria-modal="true">
+          <h2>${titel}</h2>
+          <p>${text}</p>
+          <button class="weiter" onclick="${hauptAktion}">${hauptText}</button>
+          <button class="weiter hell" onclick="${zweitAktion}">${zweitText}</button>
+        </div>`;
+      fenster.style.display = "flex";
+    }
+
+    // "Test fortsetzen": Fenster schließen, die Runde läuft einfach weiter
+    function schliesseAbfrage() {
+      const fenster = document.getElementById("abfrage");
+      fenster.style.display = "none";
+      fenster.innerHTML = "";
+    }
+
+    // "Zum Start" / "Zurück": Runde beenden (ohne Punkte) und weitergehen
+    function bestaetigeAbbruch() {
+      schliesseAbfrage();
+      rundeLaeuft = false;
+      const ziel = abfrageZiel;
+      abfrageZiel = null;
+      ziel();
     }
 
     // Welche Fächer haben schon Themen? (in der Reihenfolge von FAECHER,
     // unbekannte Fächer aus Themen-Dateien kommen hinten dazu)
+    // Es zählen nur Themen der Stufe des aktiven Profils.
     function faecherMitThemen() {
-      const liste = FAECHER.filter((fach) => THEMEN.some((t) => t.fach === fach));
-      THEMEN.forEach((t) => {
+      const themen = THEMEN.filter(sichtbar);
+      const liste = FAECHER.filter((fach) => themen.some((t) => t.fach === fach));
+      themen.forEach((t) => {
         if (!liste.includes(t.fach)) liste.push(t.fach);
       });
       return liste;
+    }
+
+    // Hinweise bei Ladefehlern – nur am Laptop
+    function entwicklerHinweis() {
+      if (LADEFEHLER.length === 0 || !laeuftLokal()) return "";
+      let html = `<div class="hinweis"><p><strong>⚠ Hinweis für den Entwickler</strong> (nur lokal sichtbar)</p>`;
+      LADEFEHLER.forEach((text) => { html += `<p>• ${text}</p>`; });
+      return html + `</div>`;
+    }
+
+    // =====================================================================
+    // ===== PROFIL-BILDSCHIRME =====
+    // =====================================================================
+
+    let bearbeitenModus = false;   // true: Tipp auf eine Kachel öffnet das Bearbeiten
+
+    // ===== "Wer lernt heute?" =====
+    function zeigeProfilauswahl() {
+      aktivesProfil = null;
+      rundeLaeuft = false;
+      let html = `<h2 class="profil-titel">${bearbeitenModus ? "Welches Profil bearbeiten?" : "Wer lernt heute?"}</h2>`;
+
+      html += `<div class="profile">`;
+      profilDaten.liste.forEach((p) => {
+        const aktion = bearbeitenModus ? `zeigeProfilFormular('${p.id}')` : `waehleProfil('${p.id}')`;
+        html += `<button class="profilkachel" onclick="${aktion}">
+            <span class="profil-zeichen">${p.zeichen}</span>
+            <span class="profil-name">${schuetze(p.name)}</span>
+            <span class="profil-stufe">Klasse ${p.stufe}${bearbeitenModus ? " · ✎" : ""}</span>
+          </button>`;
+      });
+      if (!bearbeitenModus && !profilDaten.notbetrieb) {
+        html += `<button class="profilkachel neu" onclick="zeigeProfilFormular(null)">
+            <span class="profil-zeichen">＋</span>
+            <span class="profil-name">Neues Profil</span>
+          </button>`;
+      }
+      html += `</div>`;
+
+      if (profilDaten.notbetrieb) {
+        html += `<p class="info">Profile können gerade nicht gespeichert werden. Bitte starte die App später neu.</p>`;
+      } else if (profilDaten.liste.length > 0) {
+        html += `<button class="klein" onclick="bearbeitenModus = !bearbeitenModus; zeigeProfilauswahl()">
+            ${bearbeitenModus ? "Fertig" : "✎ Profile bearbeiten"}</button>`;
+      }
+
+      html += entwicklerHinweis();
+      zeigeInhalt(html, null);
+    }
+
+    // Ein Profil auswählen und zu seinem Startbildschirm gehen
+    function waehleProfil(id) {
+      aktivesProfil = profilDaten.liste.find((p) => p.id === id);
+      bearbeitenModus = false;
+      ladeProfilDaten();
+      pruefeNeuenTag();
+      zeigePunkteleiste();
+      zeigeStart();
+    }
+
+    // ===== Profil anlegen oder bearbeiten =====
+    // Das Formular merkt sich die Auswahl in "formular", bis gespeichert wird.
+    let formular = null;
+
+    function zeigeProfilFormular(id) {
+      const p = id ? profilDaten.liste.find((x) => x.id === id) : null;
+      formular = {
+        id: id,
+        name: p ? p.name : "",
+        stufe: p ? p.stufe : "",
+        zeichen: p ? p.zeichen : ZEICHEN[0]
+      };
+      zeichneProfilFormular("");
+    }
+
+    function zeichneProfilFormular(fehlertext) {
+      let html = `<h2 class="profil-titel">${formular.id ? "Profil bearbeiten" : "Neues Profil"}</h2>`;
+
+      html += `<label class="feld-titel" for="profilname">Name</label>
+        <input id="profilname" class="eingabe" type="text" maxlength="20" autocomplete="off"
+               value="${schuetze(formular.name)}" oninput="formular.name = this.value">`;
+
+      html += `<p class="feld-titel">Klassenstufe</p><div class="auswahl stufen">`;
+      Object.keys(STUFEN).forEach((s) => {
+        const gewaehlt = formular.stufe === s ? " gewaehlt" : "";
+        html += `<button class="auswahlknopf${gewaehlt}" onclick="formular.stufe = '${s}'; zeichneProfilFormular('')">${s}</button>`;
+      });
+      html += `</div>`;
+
+      html += `<p class="feld-titel">Erkennungszeichen</p><div class="auswahl zeichen">`;
+      ZEICHEN.forEach((z) => {
+        const gewaehlt = formular.zeichen === z ? " gewaehlt" : "";
+        html += `<button class="auswahlknopf${gewaehlt}" onclick="formular.zeichen = '${z}'; zeichneProfilFormular('')">${z}</button>`;
+      });
+      html += `</div>`;
+
+      if (fehlertext) html += `<p class="formular-fehler">${fehlertext}</p>`;
+
+      html += `<button class="weiter" onclick="speichereProfilFormular()">Speichern</button>`;
+      if (formular.id) {
+        html += `<button class="klein loeschen" onclick="frageProfilLoeschen()">Profil löschen</button>`;
+      }
+
+      zeigeInhalt(html, zeigeProfilauswahl);
+    }
+
+    function speichereProfilFormular() {
+      const name = formular.name.trim();
+      if (name === "") return zeichneProfilFormular("Bitte gib einen Namen ein.");
+      if (!formular.stufe) return zeichneProfilFormular("Bitte wähle eine Klassenstufe.");
+
+      if (formular.id) {
+        // Vorhandenes Profil ändern
+        const p = profilDaten.liste.find((x) => x.id === formular.id);
+        p.name = name;
+        p.stufe = formular.stufe;
+        p.zeichen = formular.zeichen;
+      } else {
+        // Neues Profil mit einer neuen, nie benutzten ID
+        let nummer = profilDaten.naechsteNummer;
+        while (profilDaten.liste.some((x) => x.id === "p" + nummer)) nummer++;   // nur zur Sicherheit
+        profilDaten.liste.push({ id: "p" + nummer, name: name, stufe: formular.stufe, zeichen: formular.zeichen });
+        profilDaten.naechsteNummer = nummer + 1;
+      }
+
+      if (!speichereProfilListe()) return zeichneProfilFormular("Speichern hat leider nicht geklappt.");
+      bearbeitenModus = false;
+      zeigeProfilauswahl();
+    }
+
+    // ===== Profil löschen (mit Sicherheitsabfrage) =====
+    function frageProfilLoeschen() {
+      const p = profilDaten.liste.find((x) => x.id === formular.id);
+      zeigeFenster(`Profil „${schuetze(p.name)}“ löschen?`,
+        "Alle Punkte, Gutscheine und der Lernstand dieses Profils werden gelöscht. Das kann nicht rückgängig gemacht werden.",
+        "Behalten", "schliesseAbfrage()", "Löschen", "loescheProfil()");
+    }
+
+    function loescheProfil() {
+      schliesseAbfrage();
+      const id = formular.id;
+      // Alle Daten des Profils löschen
+      try {
+        ALTE_SCHLUESSEL.forEach((s) => localStorage.removeItem(s + ":" + id));
+      } catch (fehler) {
+        // nicht schlimm
+      }
+      // Profil aus der Liste nehmen. naechsteNummer bleibt, damit die ID nie wieder vergeben wird.
+      profilDaten.liste = profilDaten.liste.filter((x) => x.id !== id);
+      speichereProfilListe();
+      bearbeitenModus = false;
+      zeigeProfilauswahl();
     }
 
     // Überschrift eines Abschnitts mit Gold-Ornament darunter
@@ -719,7 +1363,25 @@
     // 1. Thema des Tages  2. Alle Fächer  3. Gemischtes Quiz
     // Der Startbildschirm darf scrollen.
     function zeigeStart() {
-      let html = "";
+      // Kopfzeile mit dem aktiven Profil und "Profil wechseln"
+      let html = `<div class="profilzeile">
+          <span>${aktivesProfil.zeichen} ${schuetze(aktivesProfil.name)} · Klasse ${aktivesProfil.stufe}</span>
+          <button class="profil-wechseln" onclick="zeigeProfilauswahl()">Profil wechseln</button>
+        </div>`;
+
+      // Noch keine Themen für diese Stufe? Dann ein freundlicher Hinweis.
+      const hatThemen = THEMEN.some(sichtbar);
+      const hatQuiz = typeof FRAGEN !== "undefined" && aktivesProfil.stufe === QUIZ_STUFE;
+      if (!hatThemen && !hatQuiz) {
+        html += `<div class="bald">
+            <p class="bald-zeichen">🌱</p>
+            <h2>Hier entstehen bald deine ersten Themen.</h2>
+            <p>Schau bald wieder vorbei!</p>
+          </div>`;
+        html += entwicklerHinweis();
+        zeigeInhalt(html, null);
+        return;
+      }
 
       // 1. Thema des Tages: oben das Fach, darunter das Thema, darunter der Status
       const tagesNr = waehleThemaDesTages();
@@ -733,31 +1395,27 @@
           </button>`;
       }
 
-      // 2. Alle Fächer als Kacheln
-      html += abschnitt("Alle Fächer");
-      html += `<div class="faecher">`;
+      // 2. Alle Fächer als Kacheln (nur Themen der eigenen Stufe)
+      if (hatThemen) {
+        html += abschnitt("Alle Fächer");
+        html += `<div class="faecher">`;
+      }
       faecherMitThemen().forEach((fach) => {
-        const themen = THEMEN.filter((t) => t.fach === fach);
+        const themen = THEMEN.filter((t) => sichtbar(t) && t.fach === fach);
         const bestanden = themen.filter(istBestanden).length;
         const wort = themen.length === 1 ? "Thema" : "Themen";
         html += `<button class="fach" onclick="zeigeFach('${fach}')">${fach}<span>${themen.length} ${wort} · ${bestanden} bestanden</span></button>`;
       });
-      html += `</div>`;
+      if (hatThemen) html += `</div>`;
 
-      // 3. Gemischtes Quiz (nur, wenn fragen.js geladen werden konnte).
+      // 3. Gemischtes Quiz (nur, wenn fragen.js geladen werden konnte und es zur Stufe passt).
       // Die Überschrift ist schon der Titel, auf der Karte steht nur eine Beschreibung.
-      if (typeof FRAGEN !== "undefined") {
+      if (hatQuiz) {
         html += abschnitt("Gemischtes Quiz");
         html += `<button class="station" onclick="starteQuiz()">🎲 Zufällige Fragen aus allen Fächern</button>`;
       }
 
-      // Hinweise bei Ladefehlern – nur am Laptop
-      if (LADEFEHLER.length > 0 && laeuftLokal()) {
-        html += `<div class="hinweis"><p><strong>⚠ Hinweis für den Entwickler</strong> (nur lokal sichtbar)</p>`;
-        LADEFEHLER.forEach((text) => { html += `<p>• ${text}</p>`; });
-        html += `</div>`;
-      }
-
+      html += entwicklerHinweis();
       zeigeInhalt(html, null);
     }
 
@@ -765,7 +1423,7 @@
     function zeigeFach(fach) {
       let html = `<p class="info">Fach</p><h2>${fach}</h2>`;
       THEMEN.forEach((t, nr) => {
-        if (t.fach === fach) {
+        if (sichtbar(t) && t.fach === fach) {
           html += `<button class="station" onclick="zeigeThema(${nr}, 'fach')">${t.titel}${statusZeile(t, "")}</button>`;
         }
       });
@@ -782,7 +1440,7 @@
     function zeigeThema(nr, herkunft) {
       if (herkunft) themaHerkunft = herkunft;
       const thema = THEMEN[nr];
-      const anzahlTest = Math.min(FRAGEN_PRO_RUNDE, thema.test.length);
+      const anzahlTest = Math.min(fragenProRunde(), thema.test.length);
 
       const html = `<p class="info">${thema.fach}</p>
         <h2>${thema.titel}</h2>
@@ -831,6 +1489,9 @@
     let punkte = 0;         // richtige Antworten in dieser Runde
     let reihenfolge = [];   // gemischte Reihenfolge der Antworten
     let ergebnisse = [];
+    // true, solange ein Abschlusstest oder ein Gemischtes Quiz läuft.
+    // Dann fragen "‹ Zurück" und "⌂ Start" vor dem Verlassen nach.
+    let rundeLaeuft = false;
 
     // Die drei Wege, eine Runde zu starten
     function starteUebung(nr) { themaNr = nr;   merkeBesuch(nr); starteRunde(THEMEN[nr].uebungen, "uebung"); }
@@ -845,6 +1506,7 @@
       aktuelleFrage = 0;
       punkte = 0;
       ergebnisse = [];
+      rundeLaeuft = (modus !== "uebung");   // Übungen dürfen ohne Abfrage verlassen werden
       zeigeFrage();
     }
 
@@ -852,7 +1514,7 @@
     function stelleRundeZusammen(pool) {
       const offene = mische(pool.filter(f => istOffen(f.id)));
       const uebrige = mische(pool.filter(f => !istOffen(f.id)));
-      return offene.concat(uebrige).slice(0, FRAGEN_PRO_RUNDE);
+      return offene.concat(uebrige).slice(0, fragenProRunde());
     }
 
     // Wohin führt "‹ Zurück" während einer Runde? Zum Thema, beim Quiz zum Start.
@@ -882,7 +1544,7 @@
       reihenfolge = mische(f.antworten.map((antwort, i) => i));
 
       let html = `<p class="info">Frage ${aktuelleFrage + 1} von ${runde.length} · ${bezeichnung}${markierung}</p>`;
-      html += `<h2>${f.frage}</h2>`;
+      html += `<h2 class="frage">${f.frage}</h2>`;
 
       reihenfolge.forEach((original) => {
         html += `<button class="antwort" onclick="pruefeAntwort(${original})">${f.antworten[original]}</button>`;
@@ -935,6 +1597,7 @@
     }
 
     function zeigeErgebnis() {
+      rundeLaeuft = false;   // Runde ist fertig, ab jetzt ohne Abfrage
       if (modus === "uebung") {
         zeigeUebungsErgebnis();
       } else {
@@ -1023,9 +1686,8 @@
 
     // ===== Start =====
     pruefeAlleThemen();
-    pruefeNeuenTag();
-    zeigePunkteleiste();
-    zeigeStart();
+    profilDaten = richteProfileEin();   // Profile laden, beim ersten Mal alte Daten übernehmen
+    zeigeProfilauswahl();
   </script>
 </body>
 </html>
