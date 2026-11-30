@@ -440,7 +440,8 @@
        ===================================================================== */
 
     /* Die Pixel-Schrift "Pixelify Sans" (freie Lizenz, siehe schriften/OFL.txt).
-       Sie wird nur für Überschriften und Kacheltitel benutzt. */
+       Sie wird NUR für den App-Titel "LERN-APP" benutzt. Alles andere steht in
+       einer klaren Schrift, damit Leseanfänger z. B. "5" und "S" gut unterscheiden. */
     @font-face {
       font-family: "Pixelify Sans";
       src: url("schriften/PixelifySans.ttf") format("truetype");
@@ -464,13 +465,9 @@
       font-family: -apple-system, "Segoe UI", Verdana, Arial, sans-serif;
       font-size: 16px;
     }
-    /* Überschriften in Pixel-Schrift */
-    .stil-pixel h1, .stil-pixel h2, .stil-pixel .abschnitt,
-    .stil-pixel .station, .stil-pixel .fach, .stil-pixel .tages-titel,
-    .stil-pixel .weiter {
-      font-family: var(--pixel);
-    }
+    /* Nur der App-Titel in Pixel-Schrift */
     .stil-pixel h1 {
+      font-family: var(--pixel);
       font-size: 26px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -478,10 +475,18 @@
       text-shadow: 2px 2px 0 #fff8e7;
     }
     .stil-pixel h2 { font-weight: 700; }
-    /* Die Fragen selbst in gut lesbarer Schrift (wichtig für Leseanfänger) */
-    .stil-pixel h2.frage { font-family: -apple-system, "Segoe UI", Verdana, Arial, sans-serif; }
     .stil-pixel .info { font-variant: normal; letter-spacing: 0; font-weight: 600; }
-    .stil-pixel .abschnitt { font-size: 18px; font-weight: 700; letter-spacing: 0.06em; color: #7a4a21; }
+    /* Abschnittsüberschriften: normale Schreibweise statt GROSSBUCHSTABEN (leichter zu lesen) */
+    .stil-pixel .abschnitt {
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #7a4a21;
+    }
+    /* Kacheln und Knöpfe: fette, klare Schrift, keine Großbuchstaben */
+    .stil-pixel .station, .stil-pixel .fach { font-weight: 700; }
+    .stil-pixel .weiter { text-transform: none; letter-spacing: 0.02em; font-weight: 700; }
 
     /* Statt des Gold-Ornaments: eine Reihe kleiner bunter Blöcke */
     .stil-pixel .zier {
@@ -508,10 +513,10 @@
       transform: translate(4px, 4px);
       box-shadow: 0 0 0 #2b2620;
     }
-    .stil-pixel .weiter { background: #3d8b2f; color: #fff; font-size: 17px; letter-spacing: 0.08em; }
+    .stil-pixel .weiter { background: #3d8b2f; color: #fff; font-size: 17px; }
     .stil-pixel .weiter.hell { background: #fff8e7; color: #2b2620; }
     .stil-pixel .tagesthema { background: #ffe08a; }
-    .stil-pixel .tagesthema .tages-titel { color: #2b2620; font-family: var(--pixel); font-weight: 700; }
+    .stil-pixel .tagesthema .tages-titel { color: #2b2620; font-weight: 800; }
 
     /* Jede Fach-Kachel bekommt ihre eigene Blockfarbe */
     .stil-pixel .faecher .fach:nth-child(5n+1) { background: #9fd67f; }   /* Gras */
@@ -519,10 +524,14 @@
     .stil-pixel .faecher .fach:nth-child(5n+3) { background: #ffd36b; }   /* Sand */
     .stil-pixel .faecher .fach:nth-child(5n+4) { background: #f2a582; }   /* Terrakotta */
     .stil-pixel .faecher .fach:nth-child(5n+5) { background: #d2b48c; }   /* Erde hell */
+    /* Unterzeilen in Kacheln: normal, nicht fett, nicht kursiv (leichter zu lesen) */
     .stil-pixel .fach span, .stil-pixel .station span, .stil-pixel .tagesthema span {
       font-family: -apple-system, "Segoe UI", Verdana, Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
       color: #3a2f24;
     }
+    .stil-pixel .tagesthema .tages-fach { font-variant: normal; letter-spacing: 0; font-weight: 600; }
 
     .stil-pixel .erklaerung {
       border-left: 6px solid #3d8b2f;
@@ -537,6 +546,49 @@
     .stil-pixel .punkte-text { font-variant: normal; font-weight: 600; letter-spacing: 0; }
     .stil-pixel .einfuehrung .beispiel { border-left: 6px solid #e0a53a; border-radius: 0; background: #fff8e7; }
     .stil-pixel .profil-wechseln { background: #fff8e7; color: #2b2620; box-shadow: 3px 3px 0 #2b2620; }
+
+    /* ===== Deko: bunte Pixel-Blöcke und eigene Pixel-Figuren ===== */
+    /* Neben jeder Abschnittsüberschrift drei kleine bunte Blöcke (links und rechts).
+       Die Blöcke entstehen aus einem Quadrat und zwei "Schatten"-Kopien daneben. */
+    .stil-pixel .abschnitt::before, .stil-pixel .abschnitt::after {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      vertical-align: middle;
+    }
+    .stil-pixel .abschnitt::before {
+      background: #e04b3a;
+      box-shadow: 10px 0 0 #ffd23f, 20px 0 0 #4aa3df;
+      margin-right: 30px;
+    }
+    .stil-pixel .abschnitt::after {
+      background: #4aa3df;
+      box-shadow: 10px 0 0 #ffd23f, 20px 0 0 #e04b3a;
+      margin-left: 10px;
+      margin-right: 20px;
+    }
+    /* Pixel-Figuren sind kleine SVG-Grafiken mit scharfen Kanten */
+    .pixelbild { display: inline-block; vertical-align: bottom; }
+
+    /* Kleine Pixel-Szene unten auf dem Startbildschirm */
+    .pixel-szene { margin: 34px 0 0; }
+    .szene-himmel, .szene-figuren {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+    }
+    .szene-himmel { margin-bottom: 6px; }
+    /* Boden aus bunten Blöcken (Sand, Terrakotta, Ocker) */
+    .szene-boden {
+      height: 10px;
+      margin-top: 2px;
+      background: repeating-linear-gradient(90deg,
+        #f2c46d 0 10px, #e0a53a 10px 20px, #f2a582 20px 30px, #e0a53a 30px 40px);
+      border-top: 2px solid #2b2620;
+    }
+    /* Pixi auf der Ergebnisseite und beim Hinweis "bald" */
+    .pixi-oben { text-align: center; margin: 6px 0 2px; }
 
     /* ===== Klasse 1/2: größere Schrift und Knöpfe ===== */
     body.stil-pixel.gross { font-size: 20px; }
@@ -645,11 +697,12 @@
     //   design         – "oldmoney" (Klasse 7/8) oder "pixel" (Klasse 1 bis 6)
     //   grosseSchrift  – größere Schrift und Knöpfe (für Kinder, die lesen lernen)
     //   antworten      – so viele Antworten muss jede Frage dieser Stufe haben
+    //   bonusPerfekt   – Bonuspunkte für eine Runde ohne Fehler
     const STUFEN = {
-      "1/2": { fragenProRunde: 5,  design: "pixel",    grosseSchrift: true,  antworten: 3 },
-      "3/4": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false, antworten: 4 },
-      "5/6": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false, antworten: 4 },
-      "7/8": { fragenProRunde: 10, design: "oldmoney", grosseSchrift: false, antworten: 4 }
+      "1/2": { fragenProRunde: 5,  design: "pixel",    grosseSchrift: true,  antworten: 3, bonusPerfekt: 2 },
+      "3/4": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false, antworten: 4, bonusPerfekt: 5 },
+      "5/6": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false, antworten: 4, bonusPerfekt: 5 },
+      "7/8": { fragenProRunde: 10, design: "oldmoney", grosseSchrift: false, antworten: 4, bonusPerfekt: 5 }
     };
     const QUIZ_STUFE = "7/8";          // das Gemischte Quiz (fragen.js) gehört zu dieser Stufe
 
@@ -663,10 +716,150 @@
       return aktivesProfil !== null && thema.stufe === aktivesProfil.stufe;
     }
 
+    // Hat das aktive Profil das Pixel-Design (Klasse 1 bis 6)?
+    function pixelDesign() {
+      return aktivesProfil !== null && STUFEN[aktivesProfil.stufe].design === "pixel";
+    }
+
+    // =====================================================================
+    // ===== PIXEL-FIGUREN (eigene Entwürfe, nur im Pixel-Design) =====
+    // Jede Figur ist ein kleines "Pixel-Malbuch": eine Liste von Zeilen.
+    // Jeder Buchstabe ist ein Pixel in der Farbe aus PIXEL_FARBEN, "." bleibt leer.
+    // Zum Ändern einfach Buchstaben austauschen – alle Zeilen einer Figur
+    // müssen gleich lang sein.
+    // =====================================================================
+    const PIXEL_FARBEN = {
+      k: "#2b2620",   // dunkel (Umriss, Augen)
+      w: "#ffffff",   // weiß
+      o: "#f28c28",   // orange (Pixi)
+      p: "#ff8fb1",   // rosa
+      y: "#ffd23f",   // gelb
+      Y: "#f2a900",   // dunkelgelb
+      b: "#4aa3df",   // blau
+      B: "#2f7fbf",   // dunkelblau
+      g: "#3d8b2f",   // grün (Stängel)
+      G: "#6cc04a",   // hellgrün (Blatt)
+      c: "#ffffff",   // Wolke
+      s: "#d6ecf8"    // Wolkenschatten
+    };
+
+    const PIXEL_BILDER = {
+      // Pixi, das Maskottchen: ein rundes, freundliches Wesen mit großen Augen
+      pixi: [
+        "...kkkkkk...",
+        "..kooooook..",
+        ".kooooooook.",
+        ".kowwoowwok.",
+        "koowkookwook",
+        "kopoooooopok",
+        "kookooookook",
+        "koookkkkoook",
+        ".kooooooook.",
+        "..kooooook..",
+        "...kkkkkk...",
+        "...kk..kk..."
+      ],
+      sonne: [
+        ".....y.....",
+        ".y.......y.",
+        "...YYYYY...",
+        "..YyyyyyY..",
+        "..YykykyY..",
+        "y.YyyyyyY.y",
+        "..YykkkyY..",
+        "..YyyyyyY..",
+        "...YYYYY...",
+        ".y.......y.",
+        ".....y....."
+      ],
+      wolke: [
+        "....cccc....",
+        "..cccccccc..",
+        ".cccccccccc.",
+        "cccccccccccc",
+        "cccccccccccc",
+        ".ssssssssss."
+      ],
+      vogel: [
+        "...bb...",
+        "..bbkby.",
+        "bbbbbb..",
+        ".bBBbb..",
+        "..bbbb..",
+        "...y.y.."
+      ],
+      blume: [
+        ".ppp.",
+        "ppypp",
+        ".ppp.",
+        "..g..",
+        ".Gg..",
+        "..gG.",
+        "..g.."
+      ]
+    };
+
+    // Macht aus einem Pixel-Malbuch eine SVG-Grafik.
+    // groesse: wie viele Bildschirm-Pixel ein Figuren-Pixel breit ist
+    // farben:  optional andere Farben, z. B. { p: "#b388ff" } für eine lila Blume
+    function pixelBild(zeilen, groesse, farben) {
+      let kaestchen = "";
+      zeilen.forEach((zeile, y) => {
+        for (let x = 0; x < zeile.length; x++) {
+          const farbe = (farben && farben[zeile[x]]) || PIXEL_FARBEN[zeile[x]];
+          if (farbe) kaestchen += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${farbe}"/>`;
+        }
+      });
+      const breite = Math.max(...zeilen.map((z) => z.length));
+      const hoehe = zeilen.length;
+      return `<svg class="pixelbild" viewBox="0 0 ${breite} ${hoehe}" width="${breite * groesse}" height="${hoehe * groesse}"
+                   shape-rendering="crispEdges" aria-hidden="true">${kaestchen}</svg>`;
+    }
+
+    // Pixi mit Armen: "jubeln" (beide Arme hoch, mit Funkeln) oder "winken" (ein Arm hoch)
+    function pixiBild(art, groesse) {
+      // Pixi bekommt links und rechts zwei leere Spalten Platz für die Arme
+      const raster = PIXEL_BILDER.pixi.map((z) => (".." + z + "..").padEnd(16, ".").split(""));
+      const setze = (zeile, spalte, zeichen) => { raster[zeile][spalte] = zeichen; };
+      if (art === "jubeln") {
+        setze(4, 1, "k"); setze(3, 0, "k");      // linker Arm hoch
+        setze(4, 14, "k"); setze(3, 15, "k");    // rechter Arm hoch
+        setze(0, 0, "y"); setze(1, 15, "y");     // Funkeln
+      } else {
+        setze(6, 1, "k"); setze(7, 0, "k");      // linker Arm unten
+        setze(4, 14, "k"); setze(3, 15, "k"); setze(2, 15, "k");   // rechter Arm winkt
+      }
+      return pixelBild(raster.map((r) => r.join("")), groesse);
+    }
+
+    // Pixi oben auf der Ergebnisseite – nur im Pixel-Design, sonst leer
+    function pixiOben(art) {
+      if (!pixelDesign()) return "";
+      return `<div class="pixi-oben">${pixiBild(art, 5)}</div>`;
+    }
+
+    // Kleine Pixel-Szene unten auf dem Startbildschirm – nur im Pixel-Design
+    function pixelSzene() {
+      if (!pixelDesign()) return "";
+      return `<div class="pixel-szene" aria-hidden="true">
+          <div class="szene-himmel">
+            ${pixelBild(PIXEL_BILDER.sonne, 4)}
+            ${pixelBild(PIXEL_BILDER.wolke, 4)}
+            ${pixelBild(PIXEL_BILDER.vogel, 4)}
+          </div>
+          <div class="szene-figuren">
+            ${pixelBild(PIXEL_BILDER.blume, 5)}
+            ${pixiBild("winken", 5)}
+            ${pixelBild(PIXEL_BILDER.blume, 5, { p: "#b388ff" })}
+            ${pixelBild(PIXEL_BILDER.blume, 5, { p: "#ff6b6b" })}
+          </div>
+          <div class="szene-boden"></div>
+        </div>`;
+    }
+
     // ===== Allgemeine Einstellungen (für alle Stufen gleich) =====
     const RICHTIG_ZUM_ABHAKEN = 2;     // so oft hintereinander richtig, bis eine Frage als gelernt gilt
     const PUNKTE_PRO_GUTSCHEIN = 10;   // so viele Punkte ergeben einen 50-Cent-Gutschein
-    const BONUS_PERFEKT = 5;           // Bonuspunkte für eine Runde ohne Fehler
     const TAGES_MAXIMUM = 15;          // höchstens so viele Punkte pro Tag
     const BESTEHEN_AB = 0.8;           // ab 80 % richtig (8 von 10) gilt ein Test als bestanden
 
@@ -991,8 +1184,8 @@
       pruefeNeuenTag();
 
       const perfekt = (punkte === runde.length);
-      let verdient = punkte;
-      if (perfekt) verdient += BONUS_PERFEKT;
+      const bonus = perfekt ? STUFEN[aktivesProfil.stufe].bonusPerfekt : 0;   // Bonus je nach Stufe
+      const verdient = punkte + bonus;
 
       const nochMoeglich = Math.max(0, TAGES_MAXIMUM - punktestand.heute);
       const gutgeschrieben = Math.min(verdient, nochMoeglich);
@@ -1003,7 +1196,7 @@
       speicherePunkte();
       const neueGutscheine = Math.floor(punktestand.gesamt / PUNKTE_PRO_GUTSCHEIN) - gutscheineVorher;
 
-      return { verdient: verdient, gutgeschrieben: gutgeschrieben, perfekt: perfekt, neueGutscheine: neueGutscheine };
+      return { verdient: verdient, bonus: bonus, gutgeschrieben: gutgeschrieben, perfekt: perfekt, neueGutscheine: neueGutscheine };
     }
 
     // ===== Themen-Fortschritt laden und speichern (Schlüssel "themenfortschritt") =====
@@ -1384,7 +1577,7 @@
       const hatQuiz = typeof FRAGEN !== "undefined" && aktivesProfil.stufe === QUIZ_STUFE;
       if (!hatThemen && !hatQuiz) {
         html += `<div class="bald">
-            <p class="bald-zeichen">🌱</p>
+            <p class="bald-zeichen">${pixelDesign() ? pixiBild("winken", 6) : "🌱"}</p>
             <h2>Hier entstehen bald deine ersten Themen.</h2>
             <p>Schau bald wieder vorbei!</p>
           </div>`;
@@ -1425,6 +1618,7 @@
         html += `<button class="station" onclick="starteQuiz()">🎲 Zufällige Fragen aus allen Fächern</button>`;
       }
 
+      html += pixelSzene();   // kleine Deko-Szene, nur im Pixel-Design
       html += entwicklerHinweis();
       zeigeInhalt(html, null);
     }
@@ -1623,7 +1817,8 @@
       else if (anteil >= 0.6) satz = "Schon richtig gut! Noch eine Runde, dann sitzt es.";
       else satz = "Guter Anfang! Lies dir die Erklärungen in Ruhe durch und probier es nochmal. Mit jeder Runde wird es leichter.";
 
-      let html = `<h2>Übung geschafft! ${punkte} von ${runde.length} richtig</h2>`;
+      let html = pixiOben(anteil >= BESTEHEN_AB ? "jubeln" : "winken");
+      html += `<h2>Übung geschafft! ${punkte} von ${runde.length} richtig</h2>`;
       html += `<div class="belohnung"><p>${satz}</p></div>`;
       html += ergebnisListe();
       html += `<button class="weiter" onclick="starteUebung(${themaNr})">Nochmal üben</button>`;
@@ -1645,19 +1840,22 @@
         neuerBestwert = merkeTestergebnis(themaNr, punkte, runde.length);
       }
 
-      let html = `<h2>Geschafft! ${punkte} von ${runde.length} richtig</h2>`;
+      let html = pixiOben(punkte / runde.length >= BESTEHEN_AB ? "jubeln" : "winken");
+      html += `<h2>Geschafft! ${punkte} von ${runde.length} richtig</h2>`;
 
-      // Belohnungs-Box
+      // Belohnungs-Box – die Punkte werden aufgeschlüsselt, damit man den Bonus sieht
       html += `<div class="belohnung">`;
       if (b.perfekt) {
-        html += `<p>🌟 Perfekte Runde! +${BONUS_PERFEKT} Bonuspunkte</p>`;
-      }
-      if (b.gutgeschrieben > 0) {
-        html += `<p><strong>+${b.gutgeschrieben} Punkte</strong></p>`;
-      } else if (b.verdient === 0) {
+        html += `<p>🌟 Perfekte Runde!</p>`;
+        html += `<p><strong>${punkte} Punkte + ${b.bonus} Bonus = ${b.verdient} Punkte</strong></p>`;
+      } else if (b.verdient > 0) {
+        html += `<p><strong>+${b.verdient} Punkte</strong></p>`;
+      } else {
         html += `<p>Diesmal keine Punkte – beim nächsten Mal klappt's!</p>`;
       }
+      // Tagesgrenze erreicht: zeigen, wie viel davon heute noch gutgeschrieben wurde
       if (b.gutgeschrieben < b.verdient) {
+        html += `<p>Heute gutgeschrieben: ${b.gutgeschrieben}</p>`;
         html += `<p class="info">Das Tagesziel ist erreicht. Weiterüben hilft trotzdem beim Lernen!</p>`;
       }
       if (b.neueGutscheine > 0) {
