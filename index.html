@@ -578,12 +578,16 @@
       "luft-und-verbrennung",
       "englisch-wiederholung",
       "taylors-story",
-      "on-tour-usa"
+      "on-tour-usa",
+      // Klasse 1/2
+      "plus-minus-20",
+      "wetter-jahreszeiten",
+      "strassenverkehr"
     ];
 
     // Bei JEDER Änderung an fragen.js oder an einer Themen-Datei um 1 erhöhen.
     // Dann lädt das iPhone die neuen Fassungen statt der alten aus dem Speicher.
-    const VERSION = 8;
+    const VERSION = 10;
     // =====================================================================
 
 
@@ -640,11 +644,12 @@
     //   fragenProRunde – wie viele Fragen ein Abschlusstest / Quiz hat
     //   design         – "oldmoney" (Klasse 7/8) oder "pixel" (Klasse 1 bis 6)
     //   grosseSchrift  – größere Schrift und Knöpfe (für Kinder, die lesen lernen)
+    //   antworten      – so viele Antworten muss jede Frage dieser Stufe haben
     const STUFEN = {
-      "1/2": { fragenProRunde: 5,  design: "pixel",    grosseSchrift: true },
-      "3/4": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false },
-      "5/6": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false },
-      "7/8": { fragenProRunde: 10, design: "oldmoney", grosseSchrift: false }
+      "1/2": { fragenProRunde: 5,  design: "pixel",    grosseSchrift: true,  antworten: 3 },
+      "3/4": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false, antworten: 4 },
+      "5/6": { fragenProRunde: 10, design: "pixel",    grosseSchrift: false, antworten: 4 },
+      "7/8": { fragenProRunde: 10, design: "oldmoney", grosseSchrift: false, antworten: 4 }
     };
     const QUIZ_STUFE = "7/8";          // das Gemischte Quiz (fragen.js) gehört zu dieser Stufe
 
@@ -667,7 +672,9 @@
 
     // Reihenfolge der Fächer auf dem Startbildschirm.
     // Fächer ohne Themen werden nicht angezeigt.
-    const FAECHER = ["Mathematik", "Biologie", "Geschichte", "Chemie", "Physik", "Englisch"];
+    // Grundschule: Deutsch, Mathematik, Sachunterricht, Englisch.
+    // Klasse 7/8:   Mathematik, Biologie, Geschichte, Chemie, Physik, Englisch.
+    const FAECHER = ["Deutsch", "Mathematik", "Sachunterricht", "Biologie", "Geschichte", "Chemie", "Physik", "Englisch"];
 
     // ===== Freundliche Rückmeldungen (eine davon wird zufällig gewählt) =====
     const LOB = ["Richtig!", "Super!", "Genau so!", "Klasse!", "Stark!"];
@@ -708,11 +715,14 @@
       });
       if (probleme.length > 0) return probleme;
 
+      // Jede Frage braucht genau so viele Antworten, wie ihre Stufe vorsieht
+      // (Klasse 1/2: 3 Antworten, sonst 4), und "richtig" muss dazu passen.
+      const anzahl = STUFEN[thema.stufe].antworten;
       thema.uebungen.concat(thema.test).forEach((f, i) => {
         const inOrdnung = f && typeof f.id === "string" && typeof f.frage === "string"
-          && Array.isArray(f.antworten) && f.antworten.length === 4
-          && f.richtig >= 0 && f.richtig <= 3 && typeof f.erklaerung === "string";
-        if (!inOrdnung) probleme.push("Frage " + (f && f.id ? f.id : "Nr. " + (i + 1)) + " ist unvollständig");
+          && Array.isArray(f.antworten) && f.antworten.length === anzahl
+          && f.richtig >= 0 && f.richtig < anzahl && typeof f.erklaerung === "string";
+        if (!inOrdnung) probleme.push("Frage " + (f && f.id ? f.id : "Nr. " + (i + 1)) + " ist unvollständig (braucht " + anzahl + " Antworten)");
       });
       return probleme;
     }
