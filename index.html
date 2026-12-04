@@ -7,6 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Lern-App">
+  <!-- App-Icon für den Home-Bildschirm (180 × 180 px, iOS rundet die Ecken selbst ab) -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Kleines Bild für den Browser-Tab -->
+  <link rel="icon" type="image/png" href="favicon.png">
   <title>Lern-App</title>
   <style>
     :root {
@@ -417,7 +421,7 @@
     }
     .auswahl { display: grid; gap: 8px; }
     .auswahl.stufen  { grid-template-columns: repeat(4, 1fr); }
-    .auswahl.zeichen { grid-template-columns: repeat(6, 1fr); }
+    .auswahl.zeichen { grid-template-columns: repeat(4, 1fr); }   /* 16 Tiere → 4 × 4 */
     .auswahlknopf {
       min-height: 48px;
       font-family: inherit;
@@ -625,6 +629,7 @@
     const THEMEN_DATEIEN = [
       "lineare-funktionen",
       "die-zelle",
+      "menschliches-skelett",
       "franzoesische-revolution",
       "industrialisierung",
       "luft-und-verbrennung",
@@ -634,12 +639,19 @@
       // Klasse 1/2
       "plus-minus-20",
       "wetter-jahreszeiten",
-      "strassenverkehr"
+      "strassenverkehr",
+      // Klasse 3/4
+      "einmaleins-und-teilen",
+      "grosse-zahlen",
+      "laengen-gewichte-zeit",
+      "sachsen-anhalt",
+      "lebensraum-wald",
+      "feuer-und-feuerwehr"
     ];
 
     // Bei JEDER Änderung an fragen.js oder an einer Themen-Datei um 1 erhöhen.
     // Dann lädt das iPhone die neuen Fassungen statt der alten aus dem Speicher.
-    const VERSION = 10;
+    const VERSION = 13;
     // =====================================================================
 
 
@@ -971,7 +983,8 @@
 
     const ALTE_SCHLUESSEL = ["lernstand", "punkte", "themenfortschritt"];
     const SICHERUNG = "sicherung-vor-profilen";
-    const ZEICHEN = ["🦊", "🐼", "🐸", "🦁", "🐯", "🐨", "🐙", "🦄", "🐢", "🐝", "🐬", "🦉"];
+    const ZEICHEN = ["🦊", "🐼", "🐸", "🦁", "🐯", "🐨", "🐙", "🦄", "🐢", "🐝", "🐬", "🦉",
+                     "🐺", "🐻", "🐱", "🐶"];   // neue Tiere nur hinten anhängen
 
     let profilDaten = { naechsteNummer: 1, liste: [] };
     let aktivesProfil = null;   // das Profil, das gerade lernt (null = Profilauswahl)
